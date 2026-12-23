@@ -6,9 +6,11 @@
 
 ---
 
+> **Status: demo.** The Solidity contract is real and tested, but the web app does not call it yet. Wallet connection, purchases, retirements and mint flows are simulated in the browser, and `/api/verify` returns random placeholder hashes, not zero-knowledge proofs. The only live data is weather from Open-Meteo. The contract checks that a proof hash is present; it does not verify a proof.
+
 ## ✨ What's inside
 
-A complete, production-grade SaaS product, including:
+The UI includes:
 
 - **Marketing site** with a distinctive editorial layout: hero, problem (sticky-rail), solution, workflow (sticky-rail), stats, architecture, testimonials, FAQ, CTA
 - **Dashboard** with KPIs, charts, sensor status, recent on-chain events
@@ -84,7 +86,7 @@ SATELLITE_PROVIDER_URL=https://api.open-meteo.com/v1/forecast
 
 ```bash
 npm run compile         # Compile Solidity
-npm run test            # Run Hardhat test suite
+npm run test            # Run Hardhat test suite (on Windows ARM64: npm ci --cpu=x64, then run with x64 Node; Hardhat has no ARM64 build)
 npm run deploy:sepolia  # Deploy to Sepolia
 ```
 

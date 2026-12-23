@@ -178,5 +178,16 @@ describe("MetricGreen Contract", function () {
       const p = await contract.getProducer(producer.address);
       expect(p.active).to.be.false;
     });
+
+    it("Keeps a revoked producer revoked and their bond withdrawable", async function () {
+      const bond = ethers.parseEther("5.0");
+      const c = contract.connect(producer);
+      await c.registerProducer(ethers.id("VCS001"), "VM0007", { value: bond });
+      await contract.revokeProducer(producer.address);
+      await expect(
+        c.registerProducer(ethers.id("VCS001"), "VM0007", { value: ethers.parseEther("1.0") }),
+      ).to.be.revertedWith("Already registered");
+      await expect(c.withdrawBond()).to.changeEtherBalance(producer, bond);
+    });
   });
 });
