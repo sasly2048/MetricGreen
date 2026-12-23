@@ -172,7 +172,9 @@ contract MetricGreen is ERC721URIStorage, Ownable, ReentrancyGuard {
      * @param methodology Methodology string (e.g. "VM0007 v1.6")
      */
     function registerProducer(bytes32 certId, string calldata methodology) external payable {
-        require(!producers[msg.sender].active, "Already registered");
+        // Check the wallet, not `active`: a revoked producer must stay revoked,
+        // and re-registering would overwrite (and strand) an unclaimed bond.
+        require(producers[msg.sender].wallet == address(0), "Already registered");
         require(msg.value >= MIN_BOND, "Bond below minimum");
         require(certId != bytes32(0), "Invalid cert");
         require(bytes(methodology).length > 0, "Invalid methodology");
